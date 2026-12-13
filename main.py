@@ -1,7 +1,8 @@
 """One-liner entry: the AI coworker wins Employee of the Month.
 
 The joke: the machine gets the plaque, the human gets the chores --
-recognition flows up to the model, maintenance flows down to me.
+recognition flows up to the model, maintenance flows down to me, and
+the final image (watering a server like a houseplant) is the twist.
 """
 
 import os
@@ -16,8 +17,8 @@ def validate(line: str) -> str:
         raise ValueError("entry must be a single line")
     if not 1 <= len(line) <= 120:
         raise ValueError(f"entry must be 1-120 characters, got {len(line)}")
-    if not line.strip():
-        raise ValueError("entry must not be only whitespace")
+    if not line.strip() or line != " ".join(line.split()):
+        raise ValueError("entry must be non-blank and single-spaced")
     line.encode("utf-8")  # raises if not encodable as UTF-8
     return line
 
